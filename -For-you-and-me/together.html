@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мы вместе ♥</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --sky-top: #3a2450;
+        --sky-mid: #7b3b63;
+        --sky-low: #c96f7a;
+        --sky-glow: #f4b48a;
+        --heart-a: #ff5d7e;
+        --heart-b: #ff8fa3;
+        --heart-core: #ffd7dd;
+        --paper: #fffaf3;
+        --ink: #4a2a3a;
+        --tape: rgba(255, 255, 255, 0.42);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Montserrat", system-ui, sans-serif;
+        color: #fff;
+        overflow: hidden;
+        cursor: default;
+        background:
+          radial-gradient(
+            120% 90% at 50% 118%,
+            var(--sky-glow) 0%,
+            transparent 42%
+          ),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 46%,
+            var(--sky-low) 82%,
+            #e79a86 100%
+          );
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: none;
+      }
+
+      .spark {
+        position: fixed;
+        bottom: -40px;
+        width: 10px;
+        height: 10px;
+        color: var(--heart-b);
+        opacity: 0;
+        pointer-events: none;
+        filter: drop-shadow(0 0 6px rgba(255, 141, 163, 0.6));
+        animation: rise linear infinite;
+      }
+      .spark svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      @keyframes rise {
+        0% {
+          transform: translateY(0) scale(0.6) rotate(0deg);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.8;
+        }
+        88% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-108vh) scale(1) rotate(40deg);
+          opacity: 0;
+        }
+      }
+
+      .stage {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+      }
+
+      /* ── СЕРДЦЕ + СЧЁТЧИК ── */
+      .heart-wrap {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: clamp(230px, 58vmin, 680px);
+        aspect-ratio: 1/0.92;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .heart-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 18px 45px rgba(255, 60, 110, 0.45));
+        animation: beat 1.6s ease-in-out infinite;
+        transform-origin: 50% 46%;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        14% {
+          transform: scale(1.06);
+        }
+        28% {
+          transform: scale(1);
+        }
+        42% {
+          transform: scale(1.03);
+        }
+        56% {
+          transform: scale(1);
+        }
+      }
+
+      .counter {
+        position: relative;
+        z-index: 6;
+        text-align: center;
+        transform: translateY(-6%);
+        padding: 0 6%;
+      }
+      .eyebrow {
+        font-family: "Caveat", cursive;
+        font-size: clamp(1.1rem, 3.7vmin, 2.6rem);
+        font-weight: 600;
+        line-height: 1;
+        color: var(--heart-core);
+        text-shadow: 0 2px 10px rgba(120, 10, 40, 0.35);
+        margin-bottom: 0.15em;
+      }
+      .days {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-size: clamp(2.4rem, 9.6vmin, 6.6rem);
+        line-height: 0.9;
+        color: #fff;
+        text-shadow: 0 3px 18px rgba(150, 20, 50, 0.5);
+      }
+      .days-label {
+        font-family: "Caveat", cursive;
+        font-size: clamp(0.95rem, 3.3vmin, 2rem);
+        color: var(--heart-core);
+        margin-top: -0.1em;
+        margin-bottom: 0.55em;
+      }
+      .hms {
+        display: flex;
+        justify-content: center;
+        gap: clamp(0.5rem, 2.4vmin, 1.2rem);
+      }
+      .hms .cell {
+        min-width: 2.4em;
+      }
+      .hms .num {
+        font-size: clamp(0.9rem, 3vmin, 1.8rem);
+        font-weight: 500;
+        line-height: 1;
+        color: #fff;
+        text-shadow: 0 2px 8px rgba(150, 20, 50, 0.4);
+        font-variant-numeric: tabular-nums;
+      }
+      .hms .cap {
+        display: block;
+        margin-top: 0.35em;
+        font-size: clamp(0.5rem, 1.35vmin, 0.72rem);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 225, 230, 0.85);
+        font-weight: 400;
+      }
+      .since {
+        margin-top: 1.1em;
+        font-family: "Caveat", cursive;
+        font-size: clamp(0.95rem, 2.7vmin, 1.6rem);
+        color: var(--heart-core);
+        opacity: 0.95;
+      }
+
+      .photo {
+        position: absolute;
+        z-index: 2;
+        width: clamp(84px, 17vmin, 190px);
+        font-size: clamp(11px, 1.9vmin, 17px);
+        padding: 0.7em 0.7em 2.1em;
+        background: var(--paper);
+        border-radius: 3px;
+        box-shadow: 0 10px 26px rgba(40, 10, 30, 0.38);
+        transition:
+          box-shadow 0.18s ease,
+          transform 0.18s ease;
+        will-change: transform;
+      }
+      .photo::after {
+        content: "";
+        position: absolute;
+        top: -0.75em;
+        left: 50%;
+        width: 3.6em;
+        height: 1.4em;
+        transform: translateX(-50%) rotate(-3deg);
+        background: var(--tape);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        border-radius: 2px;
+      }
+      .photo .frame {
+        width: 100%;
+        aspect-ratio: 1/1;
+        border-radius: 2px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffd9c7, #f7a8c4 55%, #c98bd6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .photo .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .photo .frame .ph {
+        text-align: center;
+        color: #fff;
+        padding: 0.5em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      }
+      .photo .frame .ph .h {
+        font-size: 1.7em;
+        line-height: 1;
+      }
+      .photo .frame .ph .t {
+        font-family: "Caveat", cursive;
+        font-size: 1em;
+        margin-top: 0.2em;
+      }
+      .photo .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0.55em;
+        text-align: center;
+        font-family: "Caveat", cursive;
+        font-size: 1.15em;
+        color: var(--ink);
+      }
+      .photo.lifted {
+        box-shadow: 0 26px 50px rgba(30, 5, 20, 0.5);
+        z-index: 9999 !important;
+      }
+
+      .many .photo {
+        width: clamp(76px, 13.5vmin, 150px);
+        font-size: clamp(10px, 1.6vmin, 15px);
+      }
+      .lots .photo {
+        width: clamp(66px, 11vmin, 122px);
+        font-size: clamp(9px, 1.35vmin, 13px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .heart-svg {
+          animation: none;
+        }
+        .spark {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="heart-wrap" aria-hidden="true">
+        <svg
+          class="heart-svg"
+          viewBox="0 0 100 92"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="hg" cx="42%" cy="34%" r="72%">
+              <stop offset="0%" stop-color="var(--heart-b)" />
+              <stop offset="55%" stop-color="var(--heart-a)" />
+              <stop offset="100%" stop-color="#e0345c" />
+            </radialGradient>
+          </defs>
+          <path
+            fill="url(#hg)"
+            d="M50 88 C 12 60, 0 36, 0 22 C 0 8, 11 0, 24 0 C 36 0, 45 8, 50 18 C 55 8, 64 0, 76 0 C 89 0, 100 8, 100 22 C 100 36, 88 60, 50 88 Z"
+          />
+        </svg>
+
+        <div class="counter">
+          <div class="eyebrow">мы вместе уже</div>
+          <div class="days" id="days">0</div>
+          <div class="days-label" id="daysLabel">дней</div>
+          <div class="hms">
+            <div class="cell">
+              <span class="num" id="hh">00</span
+              ><span class="cap" id="hCap">часов</span>
+            </div>
+            <div class="cell">
+              <span class="num" id="mm">00</span
+              ><span class="cap" id="mCap">минут</span>
+            </div>
+            <div class="cell">
+              <span class="num" id="ss">00</span
+              ><span class="cap" id="sCap">секунд</span>
+            </div>
+          </div>
+          <div class="since" id="since"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const START = new Date(2026, 3, 26, 0, 0, 0);
+
+      const PHOTOS = [
+        {
+          src: "https://i.ibb.co/tTtwPKdm/IMG-20260805-071246-699.png",
+          cap: "Наша встреча",
+        },
+        { src: "VRChat_2025-06-26_21-57-22.823_1080x1920.png", cap: "то лето" },
+        {
+          src: "https://i.ibb.co/DD7xz0g5/VRChat-2026-07-31-06-23-10-679-3840x2160.png",
+          cap: "Я и Ты",
+        },
+        {
+          src: "VRChat_2025-06-26_22-16-50.517_2048x1440.png",
+          cap: "До этого момента",
+        },
+        {
+          src: "https://i.ibb.co/h1cYTfP7/VRChat-2026-08-03-04-39-50-367-3840x2160.png",
+          cap: "Навсегда",
+        },
+        {
+          src: "https://i.ibb.co/1fkL9Q6F/VRChat-2026-01-26-19-25-16-061-2048x1440.png",
+          cap: "Лучший подарок",
+        },
+        {
+          src: "https://i.ibb.co/MdJRWWc/2147483648-229682.jpg",
+          cap: "Первое сообщение",
+        },
+        {
+          src: "https://i.ibb.co/SD75TGtn/VRChat-2026-03-26-20-38-19-892-2560x1440.png",
+          cap: "Наши чуства",
+        },
+        {
+          src: "https://i.ibb.co/bRDybMyN/VRChat-2026-04-12-05-32-27-228-3840x2160.png",
+          cap: "Любофь",
+        },
+        {
+          src: "https://i.ibb.co/whstK6Yn/VRChat-2026-04-19-23-29-46-608-3840x2160.png",
+          cap: "Очень тепло",
+        },
+        {
+          src: "https://i.ibb.co/Pvg577B5/VRChat-2026-05-04-04-47-12-233-3840x2160.png",
+          cap: "Навсегда твой",
+        },
+        {
+          src: "VRChat_2026-07-31_05-53-33.391_3840x2160.png",
+          cap: "Навсегда твоя",
+        },
+        {
+          src: "image.png",
+          cap: "Милашка",
+        },
+        {
+          src: "VRChat_2026-03-26_20-38-19.892_2560x1440.png",
+          cap: "Первые дни",
+        },
+      ];
+
+      const SINCE_TEXT = "";
+
+      document.getElementById("since").textContent = SINCE_TEXT;
+
+      function plural(n, forms) {
+        const a = Math.abs(n) % 100,
+          b = a % 10;
+        if (a > 10 && a < 20) return forms[2];
+        if (b > 1 && b < 5) return forms[1];
+        if (b === 1) return forms[0];
+        return forms[2];
+      }
+      const F = {
+        d: ["день", "дня", "дней"],
+        h: ["час", "часа", "часов"],
+        m: ["минута", "минуты", "минут"],
+        s: ["секунда", "секунды", "секунд"],
+      };
+      const pad = (n) => String(n).padStart(2, "0");
+
+      const el = {
+        days: document.getElementById("days"),
+        dLab: document.getElementById("daysLabel"),
+        hh: document.getElementById("hh"),
+        mm: document.getElementById("mm"),
+        ss: document.getElementById("ss"),
+        hCap: document.getElementById("hCap"),
+        mCap: document.getElementById("mCap"),
+        sCap: document.getElementById("sCap"),
+      };
+
+      function tick() {
+        let diff = Math.max(
+          0,
+          Math.floor((Date.now() - START.getTime()) / 1000),
+        );
+        const d = Math.floor(diff / 86400);
+        diff -= d * 86400;
+        const h = Math.floor(diff / 3600);
+        diff -= h * 3600;
+        const m = Math.floor(diff / 60);
+        const s = diff - m * 60;
+
+        el.days.textContent = d.toLocaleString("ru-RU");
+        el.dLab.textContent = plural(d, F.d);
+        el.hh.textContent = pad(h);
+        el.hCap.textContent = plural(h, F.h);
+        el.mm.textContent = pad(m);
+        el.mCap.textContent = plural(m, F.m);
+        el.ss.textContent = pad(s);
+        el.sCap.textContent = plural(s, F.s);
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      const stage = document.getElementById("stage");
+      const N = PHOTOS.length;
+
+      if (N > 10) document.body.classList.add("many");
+      if (N > 18) document.body.classList.add("lots");
+
+      const rand = (a, b) => a + Math.random() * (b - a);
+
+      function place(i) {
+        const cx = 50,
+          cy = 47; // центр (тут сердце)
+        const perRing = N > 12 ? 9 : 6;
+        const ring = Math.floor(i / perRing);
+        const inRing = i % perRing;
+        const step = (Math.PI * 2) / perRing;
+        const ang = inRing * step + ring * 0.55 + rand(-0.16, 0.16);
+        const rx = 34 + ring * 15 + rand(-3, 3);
+        const ry = 36 + ring * 15 + rand(-3, 3);
+        let x = cx + rx * Math.cos(ang);
+        let y = cy + ry * Math.sin(ang);
+        x = Math.min(90, Math.max(10, x));
+        y = Math.min(88, Math.max(11, y));
+        return { x, y, r: rand(-9, 9) };
+      }
+
+      PHOTOS.forEach((p, i) => {
+        const slot = place(i);
+        const card = document.createElement("div");
+        card.className = "photo";
+        card.style.left = slot.x + "%";
+        card.style.top = slot.y + "%";
+        card.style.transform = `translate(-50%,-50%) rotate(${slot.r.toFixed(1)}deg)`;
+        card.dataset.rot = slot.r.toFixed(1);
+        card.style.zIndex = 2 + Math.floor(rand(0, 3));
+
+        const placeholder =
+          '<div class="ph"><div class="h">♥</div><div class="t">добавь фото</div></div>';
+        card.innerHTML = `<div class="frame"></div><div class="cap">${p.cap || ""}</div>`;
+        const frame = card.querySelector(".frame");
+
+        if (p.src) {
+          const img = new Image();
+          img.alt = "";
+          img.onload = () => frame.appendChild(img);
+          img.onerror = () => {
+            frame.innerHTML = placeholder;
+          };
+          img.src = p.src;
+        } else {
+          frame.innerHTML = placeholder;
+        }
+
+        stage.appendChild(card);
+      });
+
+      let topZ = 60;
+      document.querySelectorAll(".photo").forEach((card) => {
+        let dragging = false,
+          sx = 0,
+          sy = 0,
+          ox = 0,
+          oy = 0;
+
+        const start = (e) => {
+          dragging = true;
+          card.classList.add("lifted");
+          card.style.zIndex = ++topZ;
+          const rect = card.getBoundingClientRect();
+          card.style.left = rect.left + "px";
+          card.style.top = rect.top + "px";
+          card.style.transform = "rotate(0deg)";
+          const pt = point(e);
+          sx = pt.x;
+          sy = pt.y;
+          ox = rect.left;
+          oy = rect.top;
+          if (card.setPointerCapture && e.pointerId != null)
+            card.setPointerCapture(e.pointerId);
+        };
+        const move = (e) => {
+          if (!dragging) return;
+          const pt = point(e);
+          card.style.left = ox + pt.x - sx + "px";
+          card.style.top = oy + pt.y - sy + "px";
+        };
+        const end = () => {
+          if (!dragging) return;
+          dragging = false;
+          card.classList.remove("lifted");
+          card.style.transform = `rotate(${(Math.random() * 10 - 5).toFixed(1)}deg)`;
+        };
+
+        card.addEventListener("pointerdown", start);
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerup", end);
+        card.addEventListener("pointercancel", end);
+      });
+      function point(e) {
+        return { x: e.clientX, y: e.clientY };
+      }
+
+      const heartSVG =
+        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C7 17 2 13 2 8.5 2 5.5 4.2 4 6.5 4 8.3 4 10 5 12 7 14 5 15.7 4 17.5 4 19.8 4 22 5.5 22 8.5 22 13 17 17 12 21z"/></svg>';
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("div");
+        s.className = "spark";
+        s.innerHTML = heartSVG;
+        const size = 8 + Math.random() * 16;
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.width = s.style.height = size + "px";
+        s.style.animationDuration = 9 + Math.random() * 10 + "s";
+        s.style.animationDelay = -Math.random() * 15 + "s";
+        s.style.opacity = 0;
+        document.body.appendChild(s);
+      }
+    </script>
+  </body>
+</html>

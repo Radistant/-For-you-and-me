@@ -1,0 +1,1181 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Great+Vibes&family=Playfair+Display&display=swap");
+
+body {
+  margin: 0;
+  background: black;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* свет на фоне */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 0, 80, 0.3), transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(0, 100, 255, 0.3), transparent 50%);
+
+  animation: moveLight 6s infinite alternate;
+  z-index: -2;
+}
+
+@keyframes moveLight {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(100px, 50px);
+  }
+}
+
+/* курсор */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    transform 0.18s ease,
+    opacity 0.3s ease;
+}
+
+.cursor.active {
+  opacity: 1;
+}
+
+.cursor.hover {
+  transform: translate(-50%, -50%) scale(1.7);
+}
+
+.cursor span {
+  display: block;
+  font-size: 22px;
+  color: #ff2e63;
+  text-shadow:
+    0 0 6px #ff2e63,
+    0 0 14px rgba(255, 46, 99, 0.85),
+    0 0 24px rgba(255, 46, 99, 0.55);
+  animation: heartbeat 1.15s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.3);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.18);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+/* ===================================== */
+/*          НАЧАЛО — ОТКРЫТКА             */
+/* ===================================== */
+#intro {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  overflow: hidden;
+}
+
+/* мягкое романтичное свечение за конвертом */
+.intro-aura {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 620px;
+  height: 620px;
+  max-width: 90vw;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 40, 100, 0.3),
+    rgba(255, 40, 100, 0.08) 42%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  animation: auraPulse 5s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+/* содержимое интро */
+.intro-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: introIn 1.5s ease both;
+}
+
+@keyframes introIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* подпись «Нажми» */
+.hint {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: 66px;
+  line-height: 1;
+  text-align: center;
+  color: #ff5c8a;
+  animation: hintGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes hintGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 12px rgba(255, 46, 99, 0.55),
+      0 0 30px rgba(255, 46, 99, 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(255, 46, 99, 0.95),
+      0 0 48px rgba(255, 46, 99, 0.55);
+  }
+}
+
+/* центрированная стрелка */
+.hint-arrow {
+  display: block;
+  margin: 4px 0 30px;
+  font-size: 30px;
+  line-height: 1;
+  color: #ff5c8a;
+  text-shadow: 0 0 12px rgba(255, 46, 99, 0.7);
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(12px);
+    opacity: 1;
+  }
+}
+
+/* конверт (парит + светится) */
+.envelope-wrap {
+  position: relative;
+  cursor: pointer;
+  animation: floatEnv 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 22px 40px rgba(255, 20, 80, 0.28));
+  transition: filter 0.5s ease;
+}
+
+.envelope-wrap:hover {
+  filter: drop-shadow(0 32px 58px rgba(255, 30, 90, 0.55));
+}
+
+@keyframes floatEnv {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 196px;
+  max-width: 82vw;
+  transition: transform 0.5s ease;
+}
+
+.envelope-wrap:hover .envelope {
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* корпус */
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #2a0d18 0%, #3a1122 52%, #1b0810 100%);
+  box-shadow:
+    inset 0 0 45px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 90, 130, 0.25);
+}
+
+/* нижний «карман» */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #3a1424, #4a1730);
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* верхний клапан */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  background: linear-gradient(160deg, #4a1730, #2e0f1c);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 90, 130, 0.25);
+  z-index: 2;
+}
+
+/* блик, скользящий по конверту */
+.env-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-shine::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -90%;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  transform: rotate(18deg);
+  animation: shineSweep 5s ease-in-out infinite;
+}
+
+@keyframes shineSweep {
+  0% {
+    left: -90%;
+  }
+  35%,
+  100% {
+    left: 150%;
+  }
+}
+
+/* печать-сердце */
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 54px;
+  line-height: 1;
+  color: #ff2e63;
+  z-index: 4;
+  text-shadow:
+    0 0 10px rgba(255, 46, 99, 0.9),
+    0 0 26px rgba(255, 46, 99, 0.7),
+    0 0 46px rgba(255, 46, 99, 0.45);
+  animation: sealBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes sealBeat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* подпись под конвертом */
+.intro-caption {
+  margin-top: 30px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: rgba(255, 200, 215, 0.75);
+  animation: captionFade 3s ease-in-out infinite;
+}
+
+@keyframes captionFade {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* сердечки, парящие на фоне интро */
+.float-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(255, 60, 110, 0.6);
+  pointer-events: none;
+  z-index: 1;
+  text-shadow: 0 0 10px rgba(255, 46, 99, 0.5);
+  animation: heartRise linear forwards;
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0), -104vh) scale(1)
+      rotate(var(--rot, 20deg));
+  }
+}
+
+/* лист */
+#letter {
+  display: none;
+  padding: 100px 0;
+}
+
+.paper {
+  width: 700px;
+  margin: auto;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(120, 160, 200, 0.18) 32px
+    ),
+    #fffdf8;
+
+  padding: 80px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+
+  position: relative;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60px;
+  width: 2px;
+  background: rgba(255, 80, 80, 0.25);
+}
+
+/* блоки */
+.block {
+  margin: 100px auto;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+.block.show {
+  opacity: 1;
+  transform: none;
+}
+
+h1 {
+  font-family: "Great Vibes";
+  font-size: 70px;
+  color: #333;
+}
+
+.block p {
+  font-family: "Caveat";
+  font-size: 38px;
+  line-height: 1.5;
+  color: #222;
+}
+
+.big {
+  font-size: 50px !important;
+}
+
+.accent {
+  color: #ff2e63;
+}
+
+/* фото + запись */
+.memory {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  max-width: 600px;
+  margin: 130px auto;
+}
+
+/* фото */
+.photo {
+  position: relative;
+}
+
+.photo img {
+  width: 230px;
+  background: white;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transform: rotate(-6deg);
+}
+
+/* скотч */
+.photo::before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 25px;
+  background: rgba(235, 220, 170, 0.75);
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  z-index: 5;
+}
+
+/* текст возле фото */
+.note {
+  flex: 1;
+}
+
+.note p {
+  font-family: "Caveat", cursive;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #222;
+  text-align: left;
+  transform: rotate(-2deg);
+}
+
+/* второе фото в другую сторону */
+.memory:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.memory:nth-child(even) img {
+  transform: rotate(5deg);
+}
+
+/* 🔊 кнопка музыки */
+.music-toggle {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* вспышка */
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* след мышки */
+.trail {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, rgba(255, 0, 80, 0.9), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: fadeTrail 0.6s linear;
+}
+
+@keyframes fadeTrail {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+/* 🔽 НОВЫЙ БЛОК */
+
+/* отступ вниз */
+.spacer {
+  height: 150px;
+}
+
+/* текст по центру */
+.center-text {
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* фото по центру */
+.center-photo {
+  display: flex;
+  justify-content: center;
+  margin: 100px auto;
+}
+
+/* стиль фото */
+.center-photo img {
+  width: 350px;
+  max-width: 90%;
+
+  background: white;
+  padding: 12px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+  /* наклон */
+  transform: rotate(-3deg);
+}
+
+/* ===== Новые блоки ===== */
+
+.spacer {
+  height: 150px;
+}
+
+.center-text {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.red-text p {
+  color: #ff2e63;
+}
+
+.center-photo {
+  display: flex;
+  justify-content: center;
+  margin: 100px auto;
+}
+
+.center-photo img {
+  width: 350px;
+  max-width: 90%;
+  background: white;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transform: rotate(-3deg);
+}
+
+.second-photo img {
+  transform: rotate(4deg);
+}
+/* ========================================= */
+/*           ДОСКА ВОСПОМИНАНИЙ               */
+/* ========================================= */
+
+.memory-board {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 120px auto;
+  padding: 20px 0 60px;
+}
+
+/* сами стикеры */
+
+.sticker {
+  position: relative;
+
+  width: 250px;
+
+  min-height: 170px;
+
+  margin: 55px 0;
+
+  background: #111;
+
+  color: white;
+
+  padding: 22px;
+
+  border-radius: 6px;
+
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* текст на стикерах */
+
+.sticker p {
+  margin: 0;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 34px;
+
+  line-height: 1.25;
+
+  color: white;
+}
+
+/* фото на стикерах */
+
+.photo-sticker img {
+  width: 100%;
+
+  display: block;
+
+  border-radius: 2px;
+}
+
+/* расположение */
+
+.left {
+  margin-right: auto;
+
+  transform: rotate(-5deg);
+}
+
+.right {
+  margin-left: auto;
+
+  transform: rotate(6deg);
+}
+
+/* разные наклоны */
+
+.sticker:nth-child(1) {
+  transform: rotate(-7deg);
+}
+
+.sticker:nth-child(2) {
+  transform: rotate(5deg);
+}
+
+.sticker:nth-child(3) {
+  transform: rotate(-3deg);
+}
+
+.sticker:nth-child(4) {
+  transform: rotate(7deg);
+}
+
+.sticker:nth-child(5) {
+  transform: rotate(-6deg);
+}
+
+.sticker:nth-child(6) {
+  transform: rotate(4deg);
+}
+
+/* скотч на стикерах */
+
+.sticker::before {
+  content: "";
+
+  position: absolute;
+
+  width: 70px;
+
+  height: 18px;
+
+  background: rgba(235, 220, 170, 0.7);
+
+  top: -10px;
+
+  left: 50%;
+
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+/* последние фото */
+
+.third-photo img {
+  transform: rotate(-5deg);
+
+  width: 370px;
+}
+
+.fourth-photo img {
+  transform: rotate(6deg);
+
+  width: 370px;
+}
+/* ================================= */
+/*          БОЛЬШОЕ ПИСЬМО           */
+/* ================================= */
+
+.love-letter {
+  max-width: 560px;
+
+  margin: 120px auto 80px;
+
+  padding: 20px;
+}
+
+.love-letter p {
+  font-family: "Caveat", cursive;
+
+  font-size: 34px;
+
+  line-height: 1.55;
+
+  color: #222;
+
+  text-align: left;
+
+  letter-spacing: 0.3px;
+}
+
+/* лёгкий эффект рукописного письма */
+
+.love-letter {
+  transform: rotate(-1deg);
+}
+
+/* фото после письма */
+
+.letter-photo {
+  margin-top: 80px;
+}
+
+.letter-photo img {
+  width: 380px;
+
+  max-width: 90%;
+
+  background: white;
+
+  padding: 12px;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+
+  transform: rotate(4deg);
+}
+/* второе фото письма */
+
+.second-letter-photo {
+  margin-top: 40px;
+}
+
+.second-letter-photo img {
+  transform: rotate(-5deg);
+}
+/* ===== ФИНАЛЬНЫЙ ТЕКСТ ===== */
+
+.love-letter {
+  max-width: 620px;
+
+  margin: 120px auto;
+
+  font-family: "Playfair Display";
+
+  font-size: 25px;
+
+  line-height: 1.8;
+
+  color: #222;
+
+  text-align: center;
+}
+
+.love-button {
+  margin: 100px auto;
+
+  text-align: center;
+
+  font-family: "Great Vibes";
+
+  font-size: 90px;
+
+  color: #ff2e63;
+
+  cursor: pointer;
+
+  text-shadow: 0 0 10px rgba(255, 0, 80, 0.5);
+
+  transition: 0.4s;
+}
+
+.love-button:hover {
+  transform: scale(1.1);
+}
+
+/* ===== АЛЬБОМ ===== */
+
+.album-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 9998;
+
+  padding: 20px;
+}
+
+/* сам разворот */
+
+.album {
+  width: 950px;
+
+  height: 700px;
+
+  display: flex;
+
+  background: #fffdf7;
+
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  animation: openAlbum 0.8s;
+}
+
+@keyframes openAlbum {
+  from {
+    transform: scale(0.7);
+
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+
+    opacity: 1;
+  }
+}
+
+/* страницы */
+
+.album-page {
+  width: 50%;
+
+  padding: 30px;
+
+  position: relative;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+.left-page {
+  border-right: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+/* заголовки */
+
+.album-page h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: 45px;
+
+  font-weight: bold;
+
+  letter-spacing: 4px;
+
+  text-align: center;
+
+  color: #222;
+
+  margin: 0 0 25px;
+
+  text-shadow: 1px 1px 0 #fff;
+}
+
+/* фотографии */
+
+.album-photo {
+  width: 85%;
+
+  margin: 15px auto;
+}
+
+.album-photo img {
+  width: 100%;
+
+  height: 145px;
+
+  object-fit: cover;
+
+  background: white;
+
+  padding: 8px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* разные наклоны */
+
+.left-page .album-photo:nth-child(2) img {
+  transform: rotate(-5deg);
+}
+
+.left-page .album-photo:nth-child(3) img {
+  transform: rotate(4deg);
+}
+
+.left-page .album-photo:nth-child(4) img {
+  transform: rotate(-3deg);
+}
+
+.right-page .album-photo:nth-child(2) img {
+  transform: rotate(5deg);
+}
+
+.right-page .album-photo:nth-child(3) img {
+  transform: rotate(-4deg);
+}
+
+/* лёгкая тень страницы */
+
+.album-page::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.08);
+}
+
+/* кнопка назад */
+
+.back-button {
+  position: absolute;
+
+  right: 25px;
+
+  bottom: 25px;
+
+  width: 65px;
+
+  height: 65px;
+
+  border-radius: 50%;
+
+  background: #111;
+
+  color: white;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 40px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* кнопка назад */
+
+.back-button {
+  position: absolute;
+
+  right: 25px;
+
+  bottom: 20px;
+
+  width: 55px;
+
+  height: 55px;
+
+  border-radius: 50%;
+
+  background: #111;
+
+  color: white;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 35px;
+
+  cursor: pointer;
+}
+
+/* ========================================= */
+/*   ДОРАБОТКИ: появление, курсор, сердечки   */
+/* ========================================= */
+
+/* плавное появление секций при прокрутке */
+.memory,
+.center-photo,
+.memory-board {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s ease;
+}
+
+.memory.show,
+.center-photo.show,
+.memory-board.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* письма проявляются мягко, сохраняя лёгкий наклон */
+.love-letter {
+  opacity: 0;
+  transition: opacity 1.3s ease;
+}
+
+.love-letter.show {
+  opacity: 1;
+}
+
+/* кнопка «ЛЮБЛЮ» */
+.love-button {
+  opacity: 0;
+  transition:
+    opacity 0.9s ease,
+    transform 0.4s ease;
+}
+
+.love-button.show {
+  opacity: 1;
+}
+
+/* салют из сердечек при открытии альбома */
+.burst-heart {
+  position: fixed;
+  bottom: 18%;
+  color: #ff2e63;
+  z-index: 10001;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 46, 99, 0.7);
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0), -70vh) scale(1.15);
+  }
+}
+
+/* на десктопе прячем системный курсор — оставляем только сердечко */
+@media (hover: hover) {
+  .envelope-wrap,
+  .envelope,
+  .seal,
+  .love-button,
+  .music-toggle,
+  .back-button {
+    cursor: none;
+  }
+}
+
+/* на телефонах/планшетах возвращаем обычное поведение */
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+  .cursor,
+  .trail {
+    display: none;
+  }
+}
